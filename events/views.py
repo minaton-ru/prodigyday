@@ -15,6 +15,9 @@ def how_many_years(years_count: int) -> str:
     Принимает число - год.
     Возвращает строку.
     """
+    if years_count == 0:
+        return 'текущий год'
+
     lastDigit = years_count % 10
     if lastDigit == 1:
         return f"{years_count} год назад"
