@@ -15,28 +15,28 @@ class EventModelTest(TestCase):
         event = Event.objects.get(id=1)
         self.assertIsInstance(event, Event)
         max_length = event._meta.get_field('title').max_length
-        self.assertEquals(max_length, 100)
+        self.assertEqual(max_length, 100)
 
     def test_event_content_max_length(self):
         """The maximun length of the content field is 1000."""
         event = Event.objects.get(id=1)
         self.assertIsInstance(event, Event)
         max_length = event._meta.get_field('content').max_length
-        self.assertEquals(max_length, 1000)
+        self.assertEqual(max_length, 1000)
 
     def test_object_name_is_title(self):
         """Str() of the object is its title."""
         event = Event.objects.get(id=1)
         self.assertIsInstance(event, Event)
         expected_object_name = event.title
-        self.assertEquals(expected_object_name, str(event))
+        self.assertEqual(expected_object_name, str(event))
 
     def test_get_absolute_url(self):
         """The canonical URL for the object is its month and day by slashes."""
         event = Event.objects.get(id=1)
         self.assertIsInstance(event, Event)
-        self.assertEquals(event.get_absolute_url(),
-                          f'/{event.month}/{event.day}/')
+        self.assertEqual(event.get_absolute_url(),
+                         f'/{event.month}/{event.day}/')
 
 
 class TextPageModelTest(TestCase):
@@ -52,24 +52,24 @@ class TextPageModelTest(TestCase):
         page = TextPage.objects.get(id=1)
         self.assertIsInstance(page, TextPage)
         max_length = page._meta.get_field('title').max_length
-        self.assertEquals(max_length, 100)
+        self.assertEqual(max_length, 100)
 
     def test_text_page_text_max_length(self):
         """The maximun length of the text field is 2000."""
         page = TextPage.objects.get(id=1)
         self.assertIsInstance(page, TextPage)
         max_length = page._meta.get_field('text').max_length
-        self.assertEquals(max_length, 2000)
+        self.assertEqual(max_length, 2000)
 
     def test_object_name_is_title(self):
         """Str() of the object is its title."""
         page = TextPage.objects.get(id=1)
         self.assertIsInstance(page, TextPage)
         expected_object_name = page.title
-        self.assertEquals(expected_object_name, str(page))
+        self.assertEqual(expected_object_name, str(page))
 
     def test_get_absolute_url(self):
         """The canonical URL for the object is its slug."""
         page = TextPage.objects.get(id=1)
         self.assertIsInstance(page, TextPage)
-        self.assertEquals(page.get_absolute_url(), '/newpage/')
+        self.assertEqual(page.get_absolute_url(), '/newpage/')
